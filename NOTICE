@@ -1,0 +1,11 @@
+PAYEID — Third-Party Software Notices
+
+This project uses the following open-source libraries and frameworks:
+- Next.js & React (MIT License)
+- Tailwind CSS (MIT License)
+- OpenZeppelin Contracts (MIT License)
+- Foundry / forge-std (MIT / Apache-2.0 License)
+- viem & wagmi (MIT License)
+- TanStack Query (MIT License)
+- Lucide React (ISC License)
+- qrcode.react (ISC License)

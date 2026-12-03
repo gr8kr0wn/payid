@@ -1,0 +1,265 @@
+export const PAYEE_IDENTITY_REGISTRY_ABI = [
+  {
+    type: "error",
+    name: "AlreadyRegistered",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "HandleTaken",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidHandleCharacter",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidHandleLength",
+    inputs: [],
+  },
+  {
+    type: "event",
+    name: "IdentityRegistered",
+    inputs: [
+      { name: "wallet", type: "address", indexed: true },
+      { name: "handle", type: "string", indexed: false },
+      { name: "handleHash", type: "bytes32", indexed: true },
+      { name: "registeredAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "function",
+    name: "registerHandle",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "handle", type: "string" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "getIdentity",
+    stateMutability: "view",
+    inputs: [{ name: "wallet", type: "address" }],
+    outputs: [
+      { name: "handle", type: "string" },
+      { name: "handleHash", type: "bytes32" },
+      { name: "registeredAt", type: "uint256" },
+      { name: "registered", type: "bool" },
+    ],
+  },
+  {
+    type: "function",
+    name: "getWalletByHandle",
+    stateMutability: "view",
+    inputs: [{ name: "handle", type: "string" }],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "getWalletByHandleHash",
+    stateMutability: "view",
+    inputs: [{ name: "handleHash", type: "bytes32" }],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "isRegistered",
+    stateMutability: "view",
+    inputs: [{ name: "wallet", type: "address" }],
+    outputs: [{ name: "", type: "bool" }],
+  },
+] as const;
+
+export const PAYEID_INVOICE_ABI = [
+  {
+    type: "error",
+    name: "IdentityNotRegistered",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidAmount",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidDescription",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidExpiry",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvoiceAlreadyPaid",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvoiceCancelledError",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvoiceExpired",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvoiceNotFound",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "Unauthorized",
+    inputs: [],
+  },
+  {
+    type: "event",
+    name: "InvoiceCreated",
+    inputs: [
+      { name: "invoiceId", type: "uint256", indexed: true },
+      { name: "creator", type: "address", indexed: true },
+      { name: "recipient", type: "address", indexed: true },
+      { name: "handleHash", type: "bytes32", indexed: false },
+      { name: "handle", type: "string", indexed: false },
+      { name: "description", type: "string", indexed: false },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "createdAt", type: "uint256", indexed: false },
+      { name: "expiresAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "InvoicePaid",
+    inputs: [
+      { name: "invoiceId", type: "uint256", indexed: true },
+      { name: "payer", type: "address", indexed: true },
+      { name: "recipient", type: "address", indexed: true },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "paidAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "InvoiceCancelled",
+    inputs: [
+      { name: "invoiceId", type: "uint256", indexed: true },
+      { name: "creator", type: "address", indexed: true },
+      { name: "cancelledAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "function",
+    name: "createInvoice",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "description", type: "string" },
+      { name: "amount", type: "uint256" },
+      { name: "expiresAt", type: "uint256" },
+    ],
+    outputs: [{ name: "invoiceId", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "payInvoice",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "invoiceId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "cancelInvoice",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "invoiceId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "getInvoice",
+    stateMutability: "view",
+    inputs: [{ name: "invoiceId", type: "uint256" }],
+    outputs: [
+      {
+        name: "",
+        type: "tuple",
+        components: [
+          { name: "id", type: "uint256" },
+          { name: "creator", type: "address" },
+          { name: "recipient", type: "address" },
+          { name: "handleHash", type: "bytes32" },
+          { name: "handle", type: "string" },
+          { name: "description", type: "string" },
+          { name: "amount", type: "uint256" },
+          { name: "createdAt", type: "uint256" },
+          { name: "expiresAt", type: "uint256" },
+          { name: "paid", type: "bool" },
+          { name: "cancelled", type: "bool" },
+          { name: "payer", type: "address" },
+          { name: "paidAt", type: "uint256" },
+        ],
+      },
+    ],
+  },
+  {
+    type: "function",
+    name: "getInvoiceStatus",
+    stateMutability: "view",
+    inputs: [{ name: "invoiceId", type: "uint256" }],
+    outputs: [{ name: "", type: "uint8" }],
+  },
+  {
+    type: "function",
+    name: "getInvoicesByCreator",
+    stateMutability: "view",
+    inputs: [{ name: "creator", type: "address" }],
+    outputs: [{ name: "", type: "uint256[]" }],
+  },
+  {
+    type: "function",
+    name: "totalInvoices",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+] as const;
+
+export const ERC20_ABI = [
+  {
+    type: "function",
+    name: "balanceOf",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "allowance",
+    stateMutability: "view",
+    inputs: [
+      { name: "owner", type: "address" },
+      { name: "spender", type: "address" },
+    ],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "approve",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "spender", type: "address" },
+      { name: "value", type: "uint256" },
+    ],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "decimals",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint8" }],
+  },
+] as const;
