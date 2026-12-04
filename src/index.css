@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0B0B12;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Prevent any element from causing horizontal scroll */
+  *, *::before, *::after {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-bold text-sm
+           rounded-xl px-4 py-2.5 transition-all active:scale-[0.98]
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-gaming-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-gaming-bg
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-gaming-accent text-white hover:bg-gaming-accent-hover shadow-glow-accent;
+  }
+  .btn-secondary {
+    @apply btn bg-gaming-surface text-slate-200 border border-gaming-border hover:border-gaming-accent/50 hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-300 hover:text-white hover:bg-gaming-hover;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    @apply bg-gaming-card border border-gaming-border rounded-2xl;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-gaming-accent/50 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider
+           px-2.5 py-1 rounded-md border;
+  }
+  .badge-accent {
+    @apply badge bg-gaming-accent/10 border-gaming-accent/30 text-gaming-accent-soft;
+  }
+  .badge-success {
+    @apply badge bg-emerald-500/10 border-emerald-500/30 text-emerald-400;
+  }
+
+  /* ---------- Inputs ---------- */
+  .input {
+    @apply w-full bg-gaming-surface border border-gaming-border rounded-xl px-3.5 py-2.5
+           text-sm text-white placeholder:text-slate-500
+           focus:outline-none focus:border-gaming-accent/60 focus:ring-1 focus:ring-gaming-accent/40 transition-colors;
+  }
+
+  /* ---------- Segmented control ---------- */
+  .segmented {
+    @apply inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl
+           bg-gaming-surface border border-gaming-border;
+  }
+  .segmented-item {
+    @apply px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400
+           transition-all whitespace-nowrap;
+  }
+  .segmented-item-active {
+    @apply bg-gaming-accent text-white shadow-glow-accent;
+  }
+  .segmented-item-inactive {
+    @apply hover:text-white hover:bg-gaming-hover;
+  }
+
+  /* ---------- Section heading ---------- */
+  .section-eyebrow {
+    @apply text-xs font-black uppercase tracking-[0.2em] text-gaming-accent-soft;
+  }
+  .section-title {
+    @apply font-display text-4xl sm:text-5xl font-semibold uppercase tracking-wide text-white leading-none;
+  }
+  .section-sub {
+    @apply text-sm sm:text-base text-slate-400 max-w-2xl;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B12;
+}
+::-webkit-scrollbar-thumb {
+  background: #27273A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a52;
+}
+
+/* Subtle grid background for hero */
+.bg-cyber-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
