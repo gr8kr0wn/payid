@@ -1,5 +1,8 @@
 # PAYEID — Verified Payments. Zero Guesswork.
 
+[![Contracts CI](https://github.com/gr8kr0wn/payid/actions/workflows/contracts.yml/badge.svg)](https://github.com/gr8kr0wn/payid/actions/workflows/contracts.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 On-chain stablecoin invoicing, recipient handle verification, and direct `tUSD8` settlement built for **QDay Aevum Testnet** (Aevum Builder Challenge #1).
 
 > **Testnet Notice:** PAYEID runs exclusively on **QDay Aevum Testnet** using test tokens (`tQDAY` and `tUSD8`) with no real monetary value.
@@ -80,6 +83,22 @@ On-chain stablecoin invoicing, recipient handle verification, and direct `tUSD8`
    forge script script/Deploy.s.sol:DeployPayEID --rpc-url $AEVUM_RPC_URL --broadcast
    ```
 4. Copy the logged `PayeeIdentityRegistry` and `PayEIDInvoice` addresses into `.env.local`.
+
+Contract tests also run automatically on every push and pull request via GitHub Actions (see `.github/workflows/contracts.yml`).
+
+---
+
+## Roadmap
+
+Planned work is tracked in [GitHub Issues](https://github.com/gr8kr0wn/payid/issues). Highlights:
+
+- Fuzz and invariant tests for the registry and invoice contracts
+- Handle transfer and release in `PayeeIdentityRegistry`
+- Partial payments and multi-token invoice support
+- Frontend CI (lint, type-check, build)
+- Published testnet contract addresses
+
+Contributions and feedback are welcome — open an issue to get started.
 
 ---
 
